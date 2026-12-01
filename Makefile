@@ -10,9 +10,11 @@ DRYRUN_COMPOSE := $(COMPOSE) -f docker-compose.yml -f docker-compose.test.yml \
                   -f docker-compose.dryrun.yml --profile test
 # The test stack sends email to the local mailpit inbox instead of your SMTP server.
 TEST_SMTP := SMTP_HOST=mailpit SMTP_PORT=1025 SMTP_SECURE=false SMTP_USER=test SMTP_PASSWORD=test
+# Public demo on one VM (deploy/oracle): adds Caddy (HTTPS, per-IP limits) and backups.
+DEMO_COMPOSE := $(COMPOSE) -f docker-compose.yml -f deploy/oracle/docker-compose.demo.yml
 
 .PHONY: help setup dev down logs check lint test test-e2e test-e2e-dryrun e2e-up e2e-down \
-        eval eval-mock seed export import credentials hubspot-setup tunnel migrate ops
+        eval eval-mock seed export import credentials hubspot-setup tunnel migrate ops \n        demo-up demo-down demo-logs demo-backup
 
 help: ## List targets
 	@grep -E '^[a-z0-9-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-15s %s\n", $$1, $$2}'
@@ -94,3 +96,19 @@ ops: ## Run an ops action: make ops ACTION=run_digest | run_reminders | replay L
 
 tunnel: ## Public HTTPS URL for forms, webhooks and Slack (needs cloudflared); see README
 	cloudflared tunnel --url http://localhost:$${N8N_HOST_PORT:-5678}
+
+demo-up: ## Public demo VM: build and start the stack with HTTPS, then migrate, credentials, import
+	$(DEMO_COMPOSE) up -d --build
+	$(RUN) python -m scripts.n8n_admin wait
+	$(RUN) python -m scripts.n8n_admin migrate
+	$(RUN) python -m scripts.n8n_admin credentials
+	$(RUN) python -m scripts.n8n_admin import
+
+demo-down: ## Public demo VM: stop the stack (data and backups are kept)
+	$(DEMO_COMPOSE) down
+
+demo-logs: ## Public demo VM: follow n8n and Caddy logs
+	$(DEMO_COMPOSE) logs -f n8n caddy
+
+demo-backup: ## Public demo VM: list the nightly database backups
+	$(DEMO_COMPOSE) exec backup ls -lh /backups

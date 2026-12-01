@@ -1,0 +1,56 @@
+# Public demo on one small VM (Oracle Cloud Always Free, Ampere A1 / arm64).
+# Paths below are relative to the repo root (the first compose file's folder).
+# Adds HTTPS + per-IP rate limits (Caddy) and nightly database backups to the dev stack:
+#   docker compose -f docker-compose.yml -f deploy/oracle/docker-compose.demo.yml up -d --build
+# See deploy/oracle/README.md. DEMO_DOMAIN must point at the VM before the first start, so
+# Caddy can get its Let's Encrypt certificate.
+services:
+  n8n:
+    environment:
+      N8N_HOST: ${DEMO_DOMAIN:?set DEMO_DOMAIN in .env}
+      N8N_PROTOCOL: https
+      N8N_WEBHOOK_URL: https://${DEMO_DOMAIN}/
+      N8N_SECURE_COOKIE: "true"
+      # One reverse proxy (Caddy) in front: trust its X-Forwarded-For for the client IP.
+      N8N_PROXY_HOPS: "1"
+
+  caddy:
+    build:
+      context: deploy/oracle
+      dockerfile: caddy.Dockerfile
+    image: leadpilot-caddy:demo
+    restart: unless-stopped
+    environment:
+      DEMO_DOMAIN: ${DEMO_DOMAIN}
+      DEMO_SUBMISSIONS_PER_IP_HOUR: ${DEMO_SUBMISSIONS_PER_IP_HOUR:-3}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./deploy/oracle/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - n8n
+
+  backup:
+    image: postgres:17.6-alpine
+    restart: unless-stopped
+    environment:
+      PGHOST: postgres
+      PGUSER: ${DB_POSTGRESDB_USER:-n8n}
+      PGPASSWORD: ${DB_POSTGRESDB_PASSWORD:?run make setup first}
+      BACKUP_KEEP_DAYS: ${BACKUP_KEEP_DAYS:-7}
+    volumes:
+      - ./deploy/oracle/backup.sh:/backup.sh:ro
+      - backups:/backups
+    entrypoint: ["/bin/sh", "/backup.sh"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  caddy_data:
+  caddy_config:
+  backups:
