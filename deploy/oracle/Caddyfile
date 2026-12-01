@@ -1,0 +1,37 @@
+# Public demo front door: automatic HTTPS (Let's Encrypt) for DEMO_DOMAIN, a per-IP limit
+# on lead submissions, and everything else passed to n8n (forms, approval links, editor).
+# The daily cap on leads lives in n8n itself (DEMO_DAILY_LEAD_CAP, sub-validate).
+{
+	order rate_limit before reverse_proxy
+}
+
+{$DEMO_DOMAIN} {
+	encode zstd gzip
+
+	# New leads only: the hosted form's POST and the signed webhook. Approval forms
+	# (/form-waiting/...) and the editor are not limited here.
+	@lead_submissions {
+		method POST
+		path /form/lead-form /webhook/lead
+	}
+	rate_limit @lead_submissions {
+		zone leads_per_ip {
+			key {remote_host}
+			events {$DEMO_SUBMISSIONS_PER_IP_HOUR}
+			window 1h
+		}
+	}
+
+	reverse_proxy n8n:5678
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+
+	handle_errors 429 {
+		respond "Too many submissions from your network. This public demo accepts {$DEMO_SUBMISSIONS_PER_IP_HOUR} leads per hour per visitor; please try again later." 429
+	}
+}

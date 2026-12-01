@@ -74,6 +74,7 @@ X-Signature-256: sha256=<hex HMAC-SHA256(raw body, WEBHOOK_HMAC_SECRET)>
 | `422 {"status": "invalid", "errors": [...]}` | Missing name or message, invalid email. |
 | `200 {"status": "rejected_spam"}` | Honeypot filled, more than `max_links_in_message` links, or a blocked phrase. Stored without personal data. |
 | `200 {"status": "duplicate_ignored"}` | Same email + message within 24 h. |
+| `429 {"status": "demo_limit_reached", "message": "…"}` | Public demo only (`DEMO_MODE=true` and `DEMO_DAILY_LEAD_CAP` > 0): that many form/webhook leads already arrived in the last 24 h. Not stored, not claimed. The hosted form shows a limit page instead. |
 | `202 {"status": "accepted", "lead_id": "ld_…"}` | Stored with status `received`; the pipeline starts in the background. |
 
 ### 2.2 Leads table (`leadpilot` database, `db/migrations/`)

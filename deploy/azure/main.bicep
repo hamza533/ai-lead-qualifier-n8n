@@ -400,6 +400,7 @@ var sharedEnv = [
   { name: 'BOOKING_LINK', value: bookingLink }
   { name: 'DEMO_MODE', value: 'false' }
   { name: 'DEMO_EMAIL_ALLOWLIST', value: '' }
+  { name: 'DEMO_DAILY_LEAD_CAP', value: '0' }
   { name: 'DRY_RUN', value: 'false' }
   { name: 'EVAL_AUTO_APPROVE', value: 'false' }
   { name: 'WEBHOOK_HMAC_SECRET', secretRef: 'webhook-hmac-secret' }
