@@ -102,7 +102,7 @@ services:
       retries: 60
 
   task-runners:
-    image: n8nio/runners:2.49.6
+    image: n8nio/runners:3.4.1
     restart: unless-stopped
     environment:
       N8N_RUNNERS_TASK_BROKER_URI: http://n8n:5679
