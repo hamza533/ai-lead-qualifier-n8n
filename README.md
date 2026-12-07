@@ -4,7 +4,7 @@
 
 **Every new lead researched, scored and answered within minutes, with a human approving every email.**
 
-[Run it locally](#demo-and-hosting) · [1-min video](#demo-and-hosting) · [Architecture](docs/architecture.md) · [Evaluation](eval/results-spotcheck.md)
+[Run it locally](#demo-and-hosting) · [1-min video](#demo-and-hosting) · [Architecture](docs/architecture.md) · [Evaluation](eval/results-spotcheck.md) · [Case study](docs/case-study.md)
 
 > The screens above and in `docs/ui/` are showcase designs for the video and README. The product itself runs in n8n (form and workflows), Slack (approval) and HubSpot (CRM).
 
