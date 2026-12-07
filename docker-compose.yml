@@ -67,7 +67,7 @@ x-n8n-env: &n8n-env
 
 services:
   postgres:
-    image: postgres:17.6-alpine
+    image: postgres:19.0-alpine
     restart: unless-stopped
     environment:
       POSTGRES_USER: ${DB_POSTGRESDB_USER:-n8n}
@@ -82,7 +82,7 @@ services:
       retries: 20
 
   n8n:
-    image: n8nio/n8n:2.49.6
+    image: n8nio/n8n:3.4.4
     restart: unless-stopped
     <<: *n8n-env
     ports:
@@ -102,7 +102,7 @@ services:
       retries: 60
 
   task-runners:
-    image: n8nio/runners:2.49.6
+    image: n8nio/runners:3.4.4
     restart: unless-stopped
     environment:
       N8N_RUNNERS_TASK_BROKER_URI: http://n8n:5679
@@ -130,7 +130,7 @@ services:
 
   mailpit:
     profiles: ["test"]
-    image: axllent/mailpit:v1.34.0
+    image: axllent/mailpit:v1.34.1
     environment:
       MP_SMTP_AUTH_ACCEPT_ANY: "1"
       MP_SMTP_AUTH_ALLOW_INSECURE: "1"
