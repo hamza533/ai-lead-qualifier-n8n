@@ -4,7 +4,7 @@
 
 **Every new lead researched, scored and answered within minutes, with a human approving every email.**
 
-[Run it locally](#demo-and-hosting) · [1-min video](#demo-and-hosting) · [Architecture](docs/architecture.md) · [Evaluation](eval/results-spotcheck.md) · [Case study](docs/case-study.md)
+[Run it locally](#demo-and-hosting) · [1-min video](showcase/leadpilot-demo.mp4) · [Showcase](showcase/) · [Architecture](docs/architecture.md) · [Evaluation](eval/results-spotcheck.md) · [Case study](docs/case-study.md)
 
 > The screens above and in `docs/ui/` are showcase designs for the video and README. The product itself runs in n8n (form and workflows), Slack (approval) and HubSpot (CRM).
 
@@ -187,7 +187,7 @@ HubSpot, Slack and SMTP are the client's existing accounts. Basic-tier Redis (no
 
 There is no always-on hosted demo: free hosting tiers sleep, which breaks Slack approvals, and n8n's Sustainable Use License doesn't allow hosting clients' workflows as a service. The demo runs locally with `make tunnel` for a public URL, which is also how the video is recorded.
 
-**Demo video.** A 64 s walkthrough built from the [`docs/ui`](docs/ui) showcase screens with Remotion in [`video/`](video) (see its README: re-capture the screens, then `npm run render` and `npm run render:nobgm` for the versions with and without music; the GIF above is cut from it). The MP4s are build outputs and not committed. Screen recordings of the real n8n, Slack and HubSpot steps can be cut in for client calls.
+**Demo video.** A 64 s walkthrough built from the [`docs/ui`](docs/ui) showcase screens with Remotion in [`video/`](video) (see its README: re-capture the screens, then `npm run render` and `npm run render:nobgm` for the versions with and without music; the GIF above is cut from it). The final cut and all screenshots are in [`showcase/`](showcase/); other renders are build outputs and not committed. Screen recordings of the real n8n, Slack and HubSpot steps can be cut in for client calls.
 
 ## License note
 
