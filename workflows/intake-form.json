@@ -16,7 +16,7 @@
       "webhookId": "6f1d0a52-1c55-4b1e-9d1a-0c1f2a0f0001",
       "parameters": {
         "formTitle": "Talk to Northwind Digital",
-        "formDescription": "Tell us about your project. We reply within one business day.",
+        "formDescription": "={{ String($env.DEMO_MODE).toLowerCase() === 'true' ? 'Public demo of LeadPilot: an AI agent researches the company, scores the lead and drafts a reply that a human approves. Please use public company details and a made-up contact; replies only go to the demo owner, and a few leads a day are processed.' : 'Tell us about your project. We reply within one business day.' }}",
         "formFields": {
           "values": [
             {
@@ -97,13 +97,7 @@
           "path": "lead-form",
           "appendAttribution": false,
           "buttonLabel": "Send",
-          "ignoreBots": true,
-          "respondWithOptions": {
-            "values": {
-              "respondWith": "text",
-              "formSubmittedText": "Thanks! We reply within one business day."
-            }
-          }
+          "ignoreBots": true
         }
       }
     },
@@ -209,6 +203,87 @@
           "waitForSubWorkflow": false
         }
       }
+    },
+    {
+      "id": "7a2e0000-0000-4000-8000-0000000f0005",
+      "name": "Thank you page",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        1100,
+        -20
+      ],
+      "parameters": {
+        "operation": "completion",
+        "completionTitle": "Thanks!",
+        "completionMessage": "We reply within one business day.",
+        "options": {}
+      }
+    },
+    {
+      "id": "7a2e0000-0000-4000-8000-00000000f0a1",
+      "name": "Over the demo cap?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        180
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.check }}",
+              "rightValue": "demo_limit",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "7a2e0000-0000-4000-8000-0000000f0007",
+      "name": "Demo limit page",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        1100,
+        160
+      ],
+      "parameters": {
+        "operation": "completion",
+        "completionTitle": "Today's demo limit is reached",
+        "completionMessage": "This public demo runs on free API tiers and handles a few leads a day. Your details were not processed or stored. Please try again tomorrow.",
+        "options": {}
+      }
+    },
+    {
+      "id": "7a2e0000-0000-4000-8000-0000000f0008",
+      "name": "Thank you page (not processed)",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        1100,
+        320
+      ],
+      "parameters": {
+        "operation": "completion",
+        "completionTitle": "Thanks!",
+        "completionMessage": "We reply within one business day.",
+        "options": {}
+      }
     }
   ],
   "connections": {
@@ -254,7 +329,42 @@
             "index": 0
           }
         ],
-        []
+        [
+          {
+            "node": "Over the demo cap?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Start lead pipeline": {
+      "main": [
+        [
+          {
+            "node": "Thank you page",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Over the demo cap?": {
+      "main": [
+        [
+          {
+            "node": "Demo limit page",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Thank you page (not processed)",
+            "type": "main",
+            "index": 0
+          }
+        ]
       ]
     }
   },

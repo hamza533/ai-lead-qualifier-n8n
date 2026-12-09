@@ -16,6 +16,8 @@ services:
       # Only leads posted with "_eval": true are auto-approved (see make eval).
       EVAL_AUTO_APPROVE: "true"
       DEMO_EMAIL_ALLOWLIST: "@harborlogistics.example,demo-inbox@example.test"
+      # High enough for the whole suite; test_demo_cap fills the window up to it.
+      DEMO_DAILY_LEAD_CAP: "500"
       # Short windows so the reminder and timeout paths run in about a minute.
       APPROVAL_TIMEOUT_HOURS: "0.02"
       APPROVAL_REMINDER_HOURS: "0.004"

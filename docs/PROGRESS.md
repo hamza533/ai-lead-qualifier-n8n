@@ -24,7 +24,9 @@ All milestones are on `main` at https://github.com/hamza533/ai-lead-qualifier-n8
 
 **Results (2026-11-28):** the 30-lead `make eval` hit Gemini's free-tier cap (20 requests/model/day ≈ 5 leads); the owner chose to publish the real-key spot check instead (`eval/results-spotcheck.md`: 5/5 hot leads scored hot, 9/9 draft claims traced, median 81 s to the approval request, ≈ $0.03 per lead). README, case study and `docs/ui` frames use those numbers; the warm/cold accuracy is marked pending. HubSpot test records archived, automatic company creation turned off by the owner, tunnel tested end to end (then closed). Demo video (64 s, with and without music) and the README GIF are built with Remotion in `video/` (DECISIONS 64), reviewed by an independent agent and fixed.
 
-**Next step (owner):** run the full `make eval` on Gemini's paid tier and fill the warm/cold numbers; record the real n8n/Slack/HubSpot moments for client calls; decide where to host the MP4 (e.g. a GitHub release).
+**Public demo (2026-12-01):** `deploy/oracle/` runs the stack on one Oracle Cloud Always Free VM with Caddy (HTTPS, 3 lead submissions per IP per hour), a daily lead cap that fits the free Gemini tier (`DEMO_DAILY_LEAD_CAP=5`), a demo notice on the form and nightly backups (DECISIONS 65). Full e2e (78) and dry-run suites pass.
+
+**Next step (owner):** create the Oracle VM, open ports 80/443, point a DuckDNS name at it, and send the IP, domain and SSH key path; then `bootstrap.sh`, `scripts/demo_env.py` and `make demo-up` (deploy/oracle/README.md). Later: full `make eval` on Gemini's paid tier; host the MP4.
 
 ## Acceptance criteria (SPEC §9)
 
@@ -94,4 +96,5 @@ Expected: `make check` all green; e2e and dry-run suites all passed; eval-mock w
 - 2026-11-27 – Claude Code – Real keys: switched to gemini-3.5-flash (2.5 Flash is closed to new users, 3.8 Flash was overloaded), first real dry-run lead passed end to end; `make credentials` no longer warns about the unused Slack signing secret.
 - 2026-11-27 – Claude Code – First live lead: Slack, email and HubSpot all real; found HubSpot's `.test` rejection and its auto-created email-domain company; recovered with `replay` (no second email).
 - 2026-11-28 – Claude Code – Real-key spot-check numbers in README/frames/case study; eval harness fixes (no caching of quota errors, judge ignores greetings); demo video + GIF (Remotion, independent review, fixes); approval/CRM screens now show the same email.
+- 2026-12-01 – Claude Code – Oracle Always Free demo profile: daily lead cap in sub-validate (429 / form limit page), Caddy + rate limit, backups, demo-up targets, demo_env script; e2e 78 + dry-run green.
 - 2026-12-09 – Claude Code – `showcase/` folder: final demo film (64 s, re-encoded to 15 MB) and the 7 screenshots (frames + full pages), linked from the README.
