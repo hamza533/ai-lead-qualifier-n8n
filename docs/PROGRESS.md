@@ -97,3 +97,4 @@ Expected: `make check` all green; e2e and dry-run suites all passed; eval-mock w
 - 2026-11-27 – Claude Code – First live lead: Slack, email and HubSpot all real; found HubSpot's `.test` rejection and its auto-created email-domain company; recovered with `replay` (no second email).
 - 2026-11-28 – Claude Code – Real-key spot-check numbers in README/frames/case study; eval harness fixes (no caching of quota errors, judge ignores greetings); demo video + GIF (Remotion, independent review, fixes); approval/CRM screens now show the same email.
 - 2026-12-01 – Claude Code – Oracle Always Free demo profile: daily lead cap in sub-validate (429 / form limit page), Caddy + rate limit, backups, demo-up targets, demo_env script; e2e 78 + dry-run green.
+- 2026-12-09 – Claude Code – `showcase/` folder: final demo film (64 s, re-encoded to 15 MB) and the 7 screenshots (frames + full pages), linked from the README.
