@@ -8,7 +8,7 @@ from collections.abc import Iterator
 import httpx
 import pytest
 
-from tests.e2e.conftest import BROWSER_UA, PostLead, sql, unique_email, wait_for
+from tests.e2e.conftest import BROWSER_UA, PostLead, await_approval, sql, unique_email, wait_for
 
 pytestmark = pytest.mark.e2e
 
@@ -69,6 +69,9 @@ def test_capped_lead_is_not_claimed_so_it_can_be_sent_again_later(
         sql(f"DELETE FROM leads WHERE status = '{FILLER}'")  # noqa: S608
     res = post_lead(lead)
     assert res.status_code == 202, res.text
+    # Let its pipeline reach the approval step (no more model calls after that), so it
+    # can't add Gemini calls to the next test's counts.
+    await_approval(res.json()["lead_id"])
 
 
 def test_form_over_the_cap_explains_the_limit(demo_cap_reached: None, n8n_url: str) -> None:
