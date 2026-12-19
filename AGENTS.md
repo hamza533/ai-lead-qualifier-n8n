@@ -75,3 +75,7 @@ None by default (no Next.js UI, no Neon). If a newer n8n version offers its own 
 - **n8n's environment is an explicit list** in `docker-compose.yml`. A new workflow setting must be added there (and in `deploy/azure/main.bicep`); never add API keys or passwords to it.
 - **Real HubSpot rejects `.test` email domains** (`INVALID_EMAIL`; the mock accepts them). For a live run use a real-looking domain such as `example.com`, and turn off HubSpot's automatic company creation from email domains (README, HubSpot setup), or contacts get a second company.
 - **Public demo (`deploy/oracle`, `make demo-up`):** `DEMO_DAILY_LEAD_CAP` caps form/webhook leads per rolling 24 h inside the claim query of `sub-validate` (0 = off; the test stack uses 500 and `test_demo_cap.py` fills the window with inert `test_cap_filler` rows). The hosted form answers through Form Ending nodes, so a form POST returns a `formWaitingUrl`: poll its `/n8n-execution-status` until it leaves `running` before loading the page, or the request hangs.
+
+## Public-facing docs
+
+README.md and docs/case-study.md are read by recruiters and clients. Keep them to what the project does and what it has proven. Open items, known limits, pending evaluations and next steps go in docs/PROGRESS.md (section "Open items and known limits"), not in the README or the case study.

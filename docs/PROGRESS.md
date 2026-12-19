@@ -98,3 +98,31 @@ Expected: `make check` all green; e2e and dry-run suites all passed; eval-mock w
 - 2026-11-28 – Claude Code – Real-key spot-check numbers in README/frames/case study; eval harness fixes (no caching of quota errors, judge ignores greetings); demo video + GIF (Remotion, independent review, fixes); approval/CRM screens now show the same email.
 - 2026-12-01 – Claude Code – Oracle Always Free demo profile: daily lead cap in sub-validate (429 / form limit page), Caddy + rate limit, backups, demo-up targets, demo_env script; e2e 78 + dry-run green.
 - 2026-12-09 – Claude Code – `showcase/` folder: final demo film (64 s, re-encoded to 15 MB) and the 7 screenshots (frames + full pages), linked from the README.
+
+## Open items and known limits
+
+Moved out of the public README and case study on 2026-12-19, so those stay focused on what the project does and has proven. Keep this list current; it is for development, not for readers of the README.
+
+### From README: Limitations & next steps
+
+- Real evaluation numbers (and the README/`docs/ui` figures) need a run with real Gemini and Tavily keys.
+- Reading leads from an email inbox is not implemented (out of scope); it would be a third intake workflow calling `sub-validate`.
+- One CRM (HubSpot). The CRM logic is isolated in `sub-crm-update`, so another CRM is one sub-workflow.
+- Approvals have no Slack-native identity: reviewers type their name in the form. Slack interactivity (signed callbacks) would add verified identity.
+- n8n has no per-execution cost cap; the free-tier throttling lives in the eval harness, and production relies on paid-tier limits plus Gemini/Tavily budget alerts.
+
+### From README results (full 30-lead eval status)
+
+| Metric | Real-key spot check (5 hot leads) | Full 30-lead eval |
+|---|---|---|
+| Tier accuracy | 5/5 hot leads scored hot (93–100) | _pending: needs Gemini's paid tier_ |
+| Spam and duplicates handled | (not in the spot check) | _pending_ (mock run: 2/2; e2e tests: always) |
+| Factual claims in drafts traceable to the message or sources (LLM judge) | 9/9 (3 drafts) | _pending_ |
+| Time from submission to Slack approval request, median (range) | 81 s (20–142 s; nearly all Gemini latency) | _pending_ |
+| Estimated cost per lead (paid tiers) | ≈ $0.026 (7.2k in / 1.3k out tokens, 2 Tavily credits) | _pending_ |
+
+> **Status:** five leads ran on real Gemini and Tavily keys ([`eval/results-spotcheck.md`](eval/results-spotcheck.md)), including one fully live run (Slack, email, HubSpot). The 30-lead `make eval` needs Gemini's paid tier: the free tier allowed 20 requests per model per day on 2026-11-27, about 5 leads. The harness, test set and reporting run in CI against mocks ([`eval/results-mock.md`](eval/results-mock.md)).
+
+### From docs/case-study.md: Limits and next steps
+
+The full 30-lead evaluation needs a paid Gemini tier; no always-on public demo (n8n's licence doesn't allow hosting clients' workflows as a service); one CRM, isolated in a sub-workflow so another is a small change.

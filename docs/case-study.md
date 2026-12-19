@@ -2,7 +2,7 @@
 
 **An n8n agent that researches, scores and drafts a reply for every new lead within minutes, with a person approving every email in Slack.**
 
-Portfolio project · designed and built by Hamza Alam Khan with an AI-assisted workflow (Claude Code) · Nov 2026 · [README](../README.md) · [Spot-check results](../eval/results-spotcheck.md) · [Architecture](architecture.md)
+Designed and built by Hamza Alam Khan · [README](../README.md) · [Live test results](../eval/results-spotcheck.md) · [Architecture](architecture.md)
 
 ## The problem
 
@@ -22,12 +22,12 @@ A set of n8n workflows a client can read and change without a developer. A lead 
 
 ## Challenges
 
-- **Gemini's free tier allowed about 5 leads a day**, so the full 30-lead evaluation was replaced by a real-key spot check, with the harness verified against mocks in CI.
+- **Spam and duplicate leads**: HMAC-signed webhooks, honeypot and link-stuffing rules, and a 24-hour duplicate check stop junk before any research or model call is spent.
 - **Partial failures** (email sent but CRM not updated) led to a resumable finish step that only redoes what didn't happen.
 
 ## Results
 
-- Real-key spot check: 5/5 hot leads scored hot (93–100); 9/9 factual claims in 3 drafts traced to the lead's message or a cited source
+- Live test with real APIs: 5/5 hot leads scored hot (93–100); 9/9 factual claims in 3 drafts traced to the lead's message or a cited source
 - Median 81 s from submission to the Slack approval request (mostly model latency)
 - About $0.026 per lead at paid-tier prices
 - In CI, against mocks of every service: unsigned or tampered webhooks rejected, duplicates ignored, the score always matches an independent implementation on 300 seeded cases, and every approval path ends with the right email, HubSpot and Slack state
@@ -36,6 +36,6 @@ A set of n8n workflows a client can read and change without a developer. A lead 
 
 n8n (self-hosted, Postgres, task runners), Gemini, Tavily, Slack, HubSpot CRM, SMTP, PostgreSQL, pytest with mock services, Azure Container Apps in n8n queue mode (Bicep).
 
-## Limits and next steps
+## How it's delivered
 
-The full 30-lead evaluation needs a paid Gemini tier; no always-on public demo (n8n's licence doesn't allow hosting clients' workflows as a service); one CRM, isolated in a sub-workflow so another is a small change.
+Self-hosted n8n, so lead data stays on the client's own servers and their team can read and change every workflow. Ships with Docker Compose and an Azure Container Apps profile in n8n queue mode (Bicep). A dry-run mode runs the whole pipeline without sending, posting or writing anything, for safe onboarding.
