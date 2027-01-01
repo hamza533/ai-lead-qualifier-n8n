@@ -13,11 +13,11 @@ jobs:
     name: Lint, types, workflow lint, unit tests
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: "22"
-      - uses: astral-sh/setup-uv@v6
+      - uses: astral-sh/setup-uv@v7
         with:
           enable-cache: true
       - run: uv sync --locked
@@ -30,8 +30,8 @@ jobs:
     needs: lint-test
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
         with:
           enable-cache: true
       - run: uv sync --locked
@@ -53,7 +53,7 @@ jobs:
     name: Validate Azure Bicep
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: az bicep install
       - run: az bicep build --file deploy/azure/main.bicep --stdout > /dev/null
       - run: az bicep lint --file deploy/azure/main.bicep
@@ -62,7 +62,7 @@ jobs:
     name: Container image scan
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: docker build -f tests/mock_server/Dockerfile -t leadpilot-mock:ci .
       - name: "Scan the test mock image (ours): fail on fixable critical issues"
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
